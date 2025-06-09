@@ -1,13 +1,11 @@
 return {
-    "VonHeikemen/lsp-zero.nvim",
-    branch = "v1.x",
+    "hrsh7th/nvim-cmp",
+    lazy = true,
     dependencies = {
-        {'folke/tokyonight.nvim'},
         {'mason-org/mason.nvim', tag = 'v1.11.0', pin = true},
         {'mason-org/mason-lspconfig.nvim', tag = 'v1.32.0', pin = true},
         {'neovim/nvim-lspconfig', tag = 'v1.8.0', pin = true},
-        {'hrsh7th/cmp-nvim-lsp'},
-        {'hrsh7th/nvim-cmp'},
+        {'hrsh7th/cmp-nvim-lsp'}
     },
     config = function()
         ---
@@ -68,8 +66,8 @@ return {
             mapping = cmp.mapping.preset.insert({
                 -- `Enter` key to confirm completion
                 ['<CR>'] = cmp.mapping.confirm({select = false}),
-                -- ['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
-                -- ['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
+                ['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
+                ['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
 
                 -- Ctrl+Space to trigger completion menu
                 ['<C-Space>'] = cmp.mapping.complete(),
