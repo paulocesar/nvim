@@ -13,9 +13,17 @@ vim.o.ruler = true
 
 vim.o.incsearch = true
 vim.o.showmatch = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 vim.o.hlsearch = true
-
 vim.keymap.set("n", "<leader><space>", vim.cmd.nohlsearch);
+
+vim.o.ttyfast = true
+
+vim.o.undofile = true
+vim.o.undodir = "~/.tmp//,/tmp//"
+vim.o.directory = "~/.tmp//,/tmp//"
+vim.o.backupdir = "~/.tmp//,/tmp//"
 
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex);
 vim.keymap.set("n", "<leader>l", vim.cmd.bnext);
