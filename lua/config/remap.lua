@@ -35,9 +35,6 @@ vim.keymap.set("n", "<leader>h", vim.cmd.bprevious);
 vim.keymap.set("n", "<leader>q", ":bp<bar>sp<bar>bn<bar>bd<CR>");
 vim.keymap.set("n", "<leader>s", ":syntax sync fromstart<CR>");
 
-vim.keymap.set("n", "<leader>k", "<Plug>(ale_previous_wrap)");
-vim.keymap.set("n", "<leader>j", "<Plug>(ale_next_wrap)");
-
 vim.api.nvim_create_autocmd("FileType", {
     desc = "Clear whitespaces",
     -- group = vim.api.nvim_create_augroup("trim_whitespaces", { clear = true }),
