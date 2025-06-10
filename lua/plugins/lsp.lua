@@ -1,95 +1,32 @@
 return {
-    "hrsh7th/nvim-cmp",
-    lazy = true,
+    "dense-analysis/ale",
     dependencies = {
-        {'mason-org/mason.nvim', tag = 'v1.11.0', pin = true},
-        {'mason-org/mason-lspconfig.nvim', tag = 'v1.32.0', pin = true},
-        {'neovim/nvim-lspconfig', tag = 'v1.8.0', pin = true},
-        {'hrsh7th/cmp-nvim-lsp'},
-        {
-            "vhyrro/luarocks.nvim",
-            opts = {
-                rocks = {
-                    hererocks = true,
-                },
-            },
-        },
+        -- airline
+        "vim-airline/vim-airline",
+        "vim-airline/vim-airline-themes",
+
+        -- languages
+        "mxw/vim-jsx",
+        "briancollins/vim-jst",
+        "pangloss/vim-javascript",
+        "isRuslan/vim-es6"
     },
     config = function()
-        ---
-        -- LSP setup
-        ---
-
-        -- Reserve a space in the gutter
-        -- This will avoid an annoying layout shift in the screen
-        vim.opt.signcolumn = 'yes'
-
-        -- Add cmp_nvim_lsp capabilities settings to lspconfig
-        -- This should be executed before you configure any language server
-        local lspconfig_defaults = require('lspconfig').util.default_config
-        lspconfig_defaults.capabilities = vim.tbl_deep_extend(
-            'force',
-            lspconfig_defaults.capabilities,
-            require('cmp_nvim_lsp').default_capabilities()
-        )
-
-        -- This is where you enable features that only work
-        -- if there is a language server active in the file
-        vim.api.nvim_create_autocmd('LspAttach', {
-            desc = 'LSP actions',
-            callback = function(event)
-                local opts = {buffer = event.buf}
-
-                vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', opts)
-                vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', opts)
-                vim.keymap.set('n', 'gD', '<cmd>lua vim.lsp.buf.declaration()<cr>', opts)
-                vim.keymap.set('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<cr>', opts)
-                vim.keymap.set('n', 'go', '<cmd>lua vim.lsp.buf.type_definition()<cr>', opts)
-                vim.keymap.set('n', 'gr', '<cmd>lua vim.lsp.buf.references()<cr>', opts)
-                vim.keymap.set('n', 'gs', '<cmd>lua vim.lsp.buf.signature_help()<cr>', opts)
-                vim.keymap.set('n', '<F2>', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
-                vim.keymap.set({'n', 'x'}, '<F3>', '<cmd>lua vim.lsp.buf.format({async = true})<cr>', opts)
-                vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
-            end,
+        vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
+            desc = "Set HTML and EJS syntax",
+            pattern = { "*.html" },
+            callback = function(ev)
+                vim.o.syntax = "jst"
+            end
         })
 
-        require('mason').setup({})
-        require('mason-lspconfig').setup({
-            ensure_installed = {'lua_ls', 'eslint', 'ts_ls'},
-            handlers = {
-                function(server_name)
-                    require('lspconfig')[server_name].setup({})
-                end,
-            }
-        })
+        vim.b.ale_fixers = { "eslint" }
+        vim.g.ale_completion_enabled = 0
 
-        ---
-        -- Autocompletion config
-        ---
-        local cmp = require('cmp')
-
-        cmp.setup({
-            sources = {
-                {name = 'nvim_lsp'},
-            },
-            mapping = cmp.mapping.preset.insert({
-                -- `Enter` key to confirm completion
-                ['<CR>'] = cmp.mapping.confirm({select = false}),
-                ['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
-                ['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
-
-                -- Ctrl+Space to trigger completion menu
-                ['<C-Space>'] = cmp.mapping.complete(),
-
-                -- Scroll up and down in the completion documentation
-                ['<C-u>'] = cmp.mapping.scroll_docs(-4),
-                ['<C-d>'] = cmp.mapping.scroll_docs(4),
-            }),
-            snippet = {
-                expand = function(args)
-                    vim.snippet.expand(args.body)
-                end,
-            },
-        })
+        vim.g.airline_theme = "papercolor"
+        vim.g["airline#extensions#tabline#enabled"] = 1
+        vim.g["airline#extensions#tabline#left_sep"] = " "
+        vim.g["airline#extensions#tabline#left_alt_sep"] = "|"
+        vim.o.laststatus = 2
     end
 }
