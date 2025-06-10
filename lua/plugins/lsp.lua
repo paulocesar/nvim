@@ -5,7 +5,15 @@ return {
         {'mason-org/mason.nvim', tag = 'v1.11.0', pin = true},
         {'mason-org/mason-lspconfig.nvim', tag = 'v1.32.0', pin = true},
         {'neovim/nvim-lspconfig', tag = 'v1.8.0', pin = true},
-        {'hrsh7th/cmp-nvim-lsp'}
+        {'hrsh7th/cmp-nvim-lsp'},
+        {
+            "vhyrro/luarocks.nvim",
+            opts = {
+                rocks = {
+                    hererocks = true,
+                },
+            },
+        },
     },
     config = function()
         ---
@@ -47,6 +55,7 @@ return {
 
         require('mason').setup({})
         require('mason-lspconfig').setup({
+            ensure_installed = {'lua_ls', 'eslint', 'ts_ls'},
             handlers = {
                 function(server_name)
                     require('lspconfig')[server_name].setup({})
