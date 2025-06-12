@@ -3,6 +3,8 @@ vim.o.encoding = "utf-8"
 vim.o.splitbelow = true
 vim.o.splitright = true
 
+vim.o.mouse = ""
+
 vim.o.backspace = "indent,eol,start"
 
 vim.o.smartindent = true
