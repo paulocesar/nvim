@@ -3,7 +3,6 @@ return {
     name = "rose-pine",
     config = function()
         -- theme
-        color = color or "rose-pine-dawn"
         vim.cmd.colorscheme("rose-pine-dawn")
 
         -- column limit line
