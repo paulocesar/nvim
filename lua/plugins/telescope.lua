@@ -9,17 +9,16 @@ return {
         end)
 
         vim.keymap.set("n", "<C-p>", function()
-            builtin.git_files({ previewer = false })
+            builtin.git_files()
         end)
 
         vim.keymap.set("n", "<leader>f", function()
-            builtin.find_files({ previewer = false })
+            builtin.find_files()
         end)
 
         vim.keymap.set("n", "<leader>g", function()
             builtin.grep_string({
                 search = vim.fn.input("grep> "),
-                previewer = false,
             });
         end)
     end

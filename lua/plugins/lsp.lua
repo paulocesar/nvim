@@ -9,7 +9,8 @@ return {
         "mxw/vim-jsx",
         "briancollins/vim-jst",
         "pangloss/vim-javascript",
-        "isRuslan/vim-es6"
+        "isRuslan/vim-es6",
+        "fatih/vim-go"
     },
     config = function()
         -- ALE
