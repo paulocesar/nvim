@@ -4,7 +4,12 @@ return {
     branch = "main",
     build = ":TSUpdate",
     config = function()
-        local langs = { "help", "javascript", "typescript", "html", "css", "lua" }
+        local langs = {
+            "help", "lua",
+            "javascript", "typescript",
+            "html", "css",
+            "go"
+        }
 
         require("nvim-treesitter").install(langs)
 
