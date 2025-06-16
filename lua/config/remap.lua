@@ -46,6 +46,8 @@ vim.keymap.set("n", "<leader>l", vim.cmd.bnext);
 vim.keymap.set("n", "<leader>h", vim.cmd.bprevious);
 vim.keymap.set("n", "<leader>q", ":bp<bar>sp<bar>bn<bar>bd<CR>");
 vim.keymap.set("n", "<leader>s", ":syntax sync fromstart<CR>");
+vim.keymap.set('n', "<leader>'", "<Plug>Csurround\"'")
+vim.keymap.set('n', "<leader>\"", "<Plug>Csurround'\"")
 
 -- clear withspaces on save
 vim.api.nvim_create_autocmd("FileType", {
